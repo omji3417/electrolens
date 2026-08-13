@@ -1,0 +1,44 @@
+.result-section {
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  margin-bottom: 20px;
+}
+
+.result-section__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.result-section__icon { font-size: 20px; }
+
+.result-section__body {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.result-section--formula .result-section__body {
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  font-size: 20px;
+  background: rgba(77, 216, 255, 0.06);
+  border: 1px solid var(--cyan-soft);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  display: inline-block;
+}
+
+.result-section--fact {
+  border-color: rgba(167, 139, 250, 0.28);
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.08), rgba(13, 20, 32, 0.6));
+}
+
+.result-section--safety {
+  border-color: rgba(255, 104, 104, 0.3);
+  background: linear-gradient(180deg, rgba(255, 104, 104, 0.08), rgba(13, 20, 32, 0.6));
+}
+.result-section--safety .result-section__title { color: var(--danger); }

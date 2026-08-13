@@ -1,0 +1,143 @@
+.diagram-canvas {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(77, 216, 255, 0.07), transparent 60%),
+    var(--bg-surface);
+  padding: 12px;
+  overflow: hidden;
+}
+
+.diagram-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 178, 214, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 178, 214, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+}
+
+/* shared primitives */
+.wire {
+  fill: none;
+  stroke: rgba(148, 178, 214, 0.45);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.wire-dead { stroke: rgba(255, 104, 104, 0.3); stroke-dasharray: 4 6; }
+.fault-flow { stroke: rgba(255, 104, 104, 0.55); }
+
+.axis { stroke: rgba(148, 178, 214, 0.25); stroke-width: 1; }
+
+.node-fill {
+  fill: rgba(77, 216, 255, 0.1);
+  stroke: var(--cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(77, 216, 255, 0.35));
+}
+.node-label { font-size: 22px; }
+.cap-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-dim);
+}
+.cap-label.blocked { fill: var(--danger); }
+
+.electron {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 4px rgba(77, 216, 255, 0.9));
+}
+.fault-dot { fill: var(--danger); filter: drop-shadow(0 0 4px rgba(255, 104, 104, 0.9)); }
+
+.resistor {
+  fill: rgba(255, 180, 84, 0.12);
+  stroke: var(--amber);
+  stroke-width: 2;
+}
+
+.stage { transition: opacity 0.3s ease; opacity: 0.88; }
+.stage--active .node-fill,
+.stage--active .resistor,
+.stage--active .fuse-body,
+.stage--active .mcb-body { filter: drop-shadow(0 0 16px rgba(77, 216, 255, 0.85)); stroke-width: 3; }
+.stage--active .cap-label { fill: var(--cyan); }
+
+/* wave */
+.sine { fill: none; stroke: var(--cyan); stroke-width: 3; filter: drop-shadow(0 0 6px rgba(77,216,255,0.5)); }
+.wave-dot { fill: var(--amber); }
+
+/* transformer / coils */
+.core { fill: rgba(148, 178, 214, 0.12); stroke: var(--text-faint); stroke-width: 2; }
+.coil { fill: none; stroke: var(--blue); stroke-width: 3; }
+.coil.primary { stroke: var(--cyan); }
+.coil.secondary { stroke: var(--purple); }
+
+.field-ring {
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 2;
+  opacity: 0;
+  animation: field-pulse 1.4s ease-in-out infinite;
+}
+@keyframes field-pulse {
+  0% { opacity: 0; transform: scale(0.85); }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+.field-collapse { animation-direction: reverse; }
+
+.flux-line {
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: flux-move 1.2s linear infinite;
+}
+@keyframes flux-move { to { stroke-dashoffset: -24; } }
+
+/* motor */
+.rotor-spin { animation: spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rotor-blade { stroke: var(--cyan); stroke-width: 3; }
+
+/* diode */
+.diode-body { stroke-width: 2; }
+.diode-on { fill: rgba(94, 230, 164, 0.15); stroke: var(--good); }
+.diode-off { fill: rgba(255, 104, 104, 0.12); stroke: var(--danger); }
+.diode-band.diode-on { stroke: var(--good); }
+.diode-band.diode-off { stroke: var(--danger); }
+
+/* capacitor */
+.cap-plate { fill: var(--text-dim); }
+.cap-fill { fill: rgba(77, 216, 255, 0.5); transition: height 0.6s ease, y 0.6s ease; }
+
+/* fuse */
+.fuse-body { fill: rgba(255, 180, 84, 0.08); stroke: var(--amber); stroke-width: 2; }
+.fuse-wire { stroke: var(--amber); stroke-width: 3; fill: none; }
+.fuse-broken { stroke: var(--danger); animation: fuse-flicker 0.5s ease-in-out 2; }
+@keyframes fuse-flicker { 50% { opacity: 0.3; } }
+
+/* mcb */
+.mcb-body { fill: rgba(148, 178, 214, 0.06); stroke: var(--border-strong); stroke-width: 2; }
+.mcb-lever { stroke: var(--good); transition: all 0.4s ease; }
+.mcb-lever.tripped { stroke: var(--danger); }
+.mcb-pivot { fill: var(--text-dim); }
+
+/* earthing */
+.earth-symbol { stroke: var(--good); stroke-width: 3; fill: none; }
+
+@media (max-width: 640px) {
+  .diagram-canvas { padding: 6px; }
+  .cap-label { font-size: 9.5px; }
+}

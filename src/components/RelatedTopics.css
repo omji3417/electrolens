@@ -1,0 +1,17 @@
+.related-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+.related-chip:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
